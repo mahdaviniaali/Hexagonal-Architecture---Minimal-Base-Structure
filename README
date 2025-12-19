@@ -1,0 +1,91 @@
+# Hexagonal Architecture – Minimal Base Structure
+
+This repository provides a **minimal, framework-agnostic base structure**
+for designing software systems using **Hexagonal Architecture (Ports & Adapters)**  
+with a strong focus on **use case–driven design**.
+
+The goal of this project is not to deliver a production-ready application,
+but to demonstrate **architectural thinking** and how different layers of
+a system should interact with each other in a clean and maintainable way.
+
+---
+
+## Purpose
+
+- Demonstrate a clean separation of concerns
+- Provide a reusable mental and structural template for real projects
+- Focus on **business logic first**, independent of frameworks and tools
+- Showcase how use cases act as the core of the system
+
+This structure can be adapted to frameworks like Django, FastAPI, Flask,
+or even non-web applications.
+
+---
+
+## Project Structure
+
+project/
+│
+├── domain/
+│ ├── entities.py # Core business entities
+│ ├── policies.py # Business rules and domain policies
+│ └── exceptions.py # Domain-specific exceptions
+│
+├── application/
+│ ├── use_cases/
+│ │ └── notify_user.py # Application use cases
+│ │
+│ └── ports/
+│ └── project_sender.py # Interfaces (ports)
+│
+├── infrastructure/
+│ ├── adapters/
+│ │ ├── fake_project_sender.py
+│ │ └── sms_project_sender.py
+│ │
+│ └── repositories/ # Persistence implementations (empty for now)
+│
+├── tests/
+│ ├── test_notify_user_use_case.py
+│ └── fakes.py
+│
+└── init.py
+
+yaml
+Copy code
+
+---
+
+## Architectural Principles
+
+- **Domain layer** contains pure business logic and has no dependencies
+- **Application layer** defines use cases and ports (interfaces)
+- **Infrastructure layer** implements technical details (adapters)
+- Dependencies always point **inward**
+- Use cases orchestrate the system — not controllers or frameworks
+
+---
+
+##  Notes
+
+- This project intentionally avoids:
+  - Web frameworks
+  - Databases
+  - External services
+- The focus is on **structure and design**, not implementation details
+
+---
+
+##  How to Use This Repository
+
+- As a reference for designing new systems
+- As a base template before introducing frameworks
+- As a learning resource for Clean / Hexagonal Architecture
+- As a discussion point in code reviews or interviews
+
+---
+
+##  Status
+
+This repository is intentionally minimal and open-ended.
+You are encouraged to adapt and extend it based on your project needs.
